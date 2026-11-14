@@ -2,8 +2,10 @@
 <resources>
     <color name="terraform_primary">#BD4B00</color>
     <color name="terraform_surface">#1E1512</color>
-    <!-- Mesmo marrom dos cards do app (TerraformSurfaceContainerHighestDark) -->
-    <color name="terraform_widget_surface">#3F302A</color>
+    <!-- Mesmo fundo escuro dos widgets dos outros apps (Clima, Lembretes) -->
+    <color name="terraform_widget_surface">#1C1210</color>
+    <!-- Laranja mais claro no escuro, como nos outros widgets -->
+    <color name="widget_label">#FF8A3D</color>
     <color name="terraform_secondary">#D7CCC8</color>
     <color name="terraform_tertiary">#BCAAA4</color>
     <color name="terraform_musgo">#6B8C5A</color>
