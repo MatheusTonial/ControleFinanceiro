@@ -125,7 +125,45 @@ class DatabaseHandler private constructor(context: Context) :
             if (!columnExists) {
                 it.execSQL("ALTER TABLE $TABLE_CONTAS ADD COLUMN $KEY_TIPO_LANCAMENTO TEXT;")
             }
+
+            // Gastos recebidos de outros apps (ex.: Mercadinho). Tabela só aditiva, também cobre backups antigos.
+            it.execSQL("CREATE TABLE IF NOT EXISTS importacoes(id_externo TEXT PRIMARY KEY, conta_id INTEGER, criado_em TEXT)")
         }
+    }
+
+    // Retorna o id da conta já importada com esse id externo, se ela ainda existir.
+    fun getContaImportada(idExterno: String): Long? {
+        val db = this.readableDatabase
+        db.rawQuery(
+            "SELECT i.conta_id FROM importacoes i JOIN $TABLE_CONTAS c ON c.$KEY_ID_CONTA = i.conta_id WHERE i.id_externo = ?",
+            arrayOf(idExterno)
+        ).use { c -> return if (c.moveToFirst()) c.getLong(0) else null }
+    }
+
+    // Grava o lançamento e o vínculo com o id externo numa só transação.
+    fun importarConta(conta: Contas, idExterno: String): Long {
+        val db = this.writableDatabase
+        db.beginTransaction()
+        try {
+            val id = addConta(conta)
+            db.execSQL(
+                "INSERT OR REPLACE INTO importacoes(id_externo, conta_id, criado_em) VALUES (?, ?, ?)",
+                arrayOf<Any>(idExterno, id, java.time.LocalDateTime.now().toString())
+            )
+            db.setTransactionSuccessful()
+            return id
+        } finally {
+            db.endTransaction()
+        }
+    }
+
+    // Procura a categoria de perda pelo nome (sem diferenciar maiúsculas) ou cria no fim da lista.
+    fun getOuCriaCategoriaPerda(nome: String): Long {
+        val existentes = getAllCategorias()
+        existentes.firstOrNull { it.tipo == TipoCategoria.Perda && it.descricao.trim().equals(nome, ignoreCase = true) }
+            ?.let { return it._id }
+        val ordem = (existentes.maxOfOrNull { it.ordem } ?: -1) + 1
+        return addCategoria(Categorias(0, nome, TipoCategoria.Perda, ordem))
     }
 
     // Executa migrações do banco de dados ao atualizar a versão.

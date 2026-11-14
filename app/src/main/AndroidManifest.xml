@@ -23,6 +23,18 @@
             </intent-filter>
         </activity>
 
+        <!-- Recebe gastos de outros apps (Mercadinho) e grava direto, sem tela. -->
+        <activity
+            android:name=".ImportarGastoActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="com.tonial.controlefinanceiro.IMPORTAR_GASTO" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <receiver
             android:name=".widget.QuickAddWidgetProvider"
             android:exported="false">
