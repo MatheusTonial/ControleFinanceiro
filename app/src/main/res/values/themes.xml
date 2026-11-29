@@ -4,11 +4,11 @@
          pois a interface principal é controlada pelo Jetpack Compose. -->
     <style name="Theme.ControleFinanceiro" parent="android:Theme.Material.Light.NoActionBar">
         <!-- Cor de fundo da janela (Splash e transições) -->
-        <item name="android:windowBackground">@color/terraform_surface</item>
+        <item name="android:windowBackground">@color/grafite_surface</item>
 
         <!-- Barras de sistema -->
-        <item name="android:statusBarColor">@color/terraform_surface</item>
-        <item name="android:navigationBarColor">@color/terraform_surface</item>
+        <item name="android:statusBarColor">@color/grafite_surface</item>
+        <item name="android:navigationBarColor">@color/grafite_surface</item>
 
         <!-- Ícones escuros para fundo claro -->
         <item name="android:windowLightStatusBar">true</item>

@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="terraform_primary">#BD4B00</color>
-    <color name="terraform_surface">#FBFBE2</color>
-    <color name="terraform_widget_surface">@color/terraform_surface</color>
+    <!-- Grafite Theme · claro -->
+    <color name="grafite_primary">#FF8A3D</color>
+    <color name="grafite_surface">#F3F3F1</color>
+    <color name="grafite_widget_surface">@color/grafite_surface</color>
+    <!-- Laranja escuro nos títulos do widget claro (o claro não tem contraste como texto) -->
     <color name="widget_label">#BD4B00</color>
-    <color name="terraform_secondary">#3E2723</color>
-    <color name="terraform_tertiary">#8D6E63</color>
-    <color name="terraform_musgo">#4E6B3F</color>
+    <color name="grafite_secondary">#232528</color>
+    <color name="grafite_tertiary">#7D828A</color>
+    <color name="grafite_musgo">#4F7A3A</color>
 
-    <!-- Ícone do app: padrão dos meus apps (glifo creme sobre laranja), fixo no claro e no escuro. -->
-    <color name="ic_money_background">#BD4B00</color>
-    <color name="ic_money_glyph">#FBFBE2</color>
+    <!-- Ícone do app: glifo laranja sobre grafite, como os outros apps, fixo no claro e no escuro. -->
+    <color name="ic_money_background">#2E3135</color>
+    <color name="ic_money_glyph">#FF8A3D</color>
 
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>

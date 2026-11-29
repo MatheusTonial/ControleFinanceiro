@@ -57,7 +57,7 @@ import com.tonial.controlefinanceiro.entity.CategoriaMaisGasta
 import com.tonial.controlefinanceiro.entity.TipoCategoria
 import com.tonial.controlefinanceiro.entity.UltimoLancamento
 import com.tonial.controlefinanceiro.ui.theme.ControleFinanceiroTheme
-import com.tonial.controlefinanceiro.ui.theme.TerraformGreenGasto
+import com.tonial.controlefinanceiro.ui.theme.GrafiteGreenGasto
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
 import java.text.NumberFormat
@@ -65,6 +65,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.math.absoluteValue
+import com.tonial.controlefinanceiro.ui.theme.primaryText
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -190,11 +191,11 @@ fun TotalGastoCard(total: BigDecimal, lancamentosCount: Int) {
                 modifier = Modifier.align(Alignment.Center),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                // Alterado para Primary (Laranja) para consistência com o tema Terraform
+                // Alterado para Primary (Laranja) para consistência com o tema Grafite
                 Text(
                     text = "TOTAL GASTO NO MÊS",
                     style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = MaterialTheme.colorScheme.primaryText,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
@@ -208,7 +209,7 @@ fun TotalGastoCard(total: BigDecimal, lancamentosCount: Int) {
             Text(
                 text = "$lancamentosCount $lancamentoText",
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.8f),
+                color = MaterialTheme.colorScheme.primaryText.copy(alpha = 0.8f),
                 modifier = Modifier.align(Alignment.BottomEnd),
                 textAlign = TextAlign.End
             )
@@ -219,7 +220,7 @@ fun TotalGastoCard(total: BigDecimal, lancamentosCount: Int) {
 @Composable
 fun ComparativoMesCard(variacao: Double, gastoProporcionalAnterior: BigDecimal) {
     val isPositive = variacao > 0
-    val cor = if (isPositive) MaterialTheme.colorScheme.error else TerraformGreenGasto
+    val cor = if (isPositive) MaterialTheme.colorScheme.error else GrafiteGreenGasto
     val icon = if (isPositive) Icons.Outlined.ArrowUpward else Icons.Outlined.ArrowDownward
     val numberFormat = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("pt-BR"))
 
@@ -231,7 +232,7 @@ fun ComparativoMesCard(variacao: Double, gastoProporcionalAnterior: BigDecimal) 
             Text(
                 text = "VS. MÊS ANTERIOR",
                 style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.primary
+                color = MaterialTheme.colorScheme.primaryText
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(imageVector = icon, contentDescription = "Variação", tint = cor, modifier = Modifier.padding(end = 4.dp))
@@ -263,7 +264,7 @@ fun ProjecaoGastoCard(projecao: BigDecimal, mediaDiaria: BigDecimal) {
             Text(
                 text = "PROJEÇÃO MÊS",
                 style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.primary
+                color = MaterialTheme.colorScheme.primaryText
             )
             Text(
                 text = numberFormat.format(projecao),
@@ -289,7 +290,7 @@ fun CategoriasMaisGastasCarousel(
         Text(
             text = "Top categorias do mês",
             style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.primary
+            color = MaterialTheme.colorScheme.primaryText
         )
         LazyRow(
             contentPadding = PaddingValues(vertical = 8.dp),
@@ -312,7 +313,7 @@ fun CategoriaCard(
     isSelected: Boolean,
     onClick: () -> Unit
 ) {
-    val borderModifier = if (isSelected) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, CardDefaults.shape) else Modifier
+    val borderModifier = if (isSelected) Modifier.border(2.dp, MaterialTheme.colorScheme.primaryText, CardDefaults.shape) else Modifier
 
     Card(
         modifier = Modifier.clickable(onClick = onClick).then(borderModifier)
@@ -340,7 +341,7 @@ fun UltimosLancamentosList(
         Text(
             text = "Lançamentos do mês",
             style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.primary
+            color = MaterialTheme.colorScheme.primaryText
         )
         LazyColumn(
             contentPadding = PaddingValues(vertical = 8.dp),
@@ -378,7 +379,7 @@ fun LancamentoRow(
             }
 
             val isPerda = lancamento.tipo == TipoCategoria.Perda.name
-            val cor = if (isPerda) MaterialTheme.colorScheme.error else TerraformGreenGasto
+            val cor = if (isPerda) MaterialTheme.colorScheme.error else GrafiteGreenGasto
             val numberFormat = NumberFormat.getCurrencyInstance(Locale("pt", "BR"))
             val valorFormatado = numberFormat.format(lancamento.valor)
             val textoValor = if (isPerda) "- $valorFormatado" else "+ $valorFormatado"

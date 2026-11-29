@@ -57,7 +57,7 @@ import com.tonial.controlefinanceiro.entity.TipoCategoria
 import com.tonial.controlefinanceiro.entity.UltimoLancamento
 import com.tonial.controlefinanceiro.ui.dashboard.LancamentoRow
 import com.tonial.controlefinanceiro.ui.theme.ControleFinanceiroTheme
-import com.tonial.controlefinanceiro.ui.theme.TerraformGreenGasto
+import com.tonial.controlefinanceiro.ui.theme.GrafiteGreenGasto
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
 import java.text.NumberFormat
@@ -66,6 +66,8 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import androidx.compose.material3.ButtonDefaults
+import com.tonial.controlefinanceiro.ui.theme.primaryText
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -100,7 +102,7 @@ fun HistoricoScreen(
             title = { Text("Excluir Lançamento") },
             text = { Text("Tem certeza que deseja excluir este lançamento?") },
             confirmButton = {
-                TextButton(
+                TextButton(colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.primaryText), 
                     onClick = {
                         lancamentoToDelete?.let { viewModel.deleteLancamento(it) }
                         showDeleteDialog = false
@@ -110,7 +112,7 @@ fun HistoricoScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showDeleteDialog = false }) {
+                TextButton(colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.primaryText), onClick = { showDeleteDialog = false }) {
                     Text("Cancelar")
                 }
             }
@@ -207,7 +209,7 @@ fun TotalizadorHistorico(
     val numberFormat = NumberFormat.getCurrencyInstance(Locale("pt", "BR"))
     val valorFormatado = numberFormat.format(total)
 
-    val cor = if (total >= BigDecimal.ZERO) TerraformGreenGasto else MaterialTheme.colorScheme.error
+    val cor = if (total >= BigDecimal.ZERO) GrafiteGreenGasto else MaterialTheme.colorScheme.error
 
     Card(
         modifier = modifier,
@@ -246,9 +248,9 @@ fun Filtros(
     val textFieldColors = OutlinedTextFieldDefaults.colors(
         focusedTextColor = MaterialTheme.colorScheme.onSurface,
         unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
-        focusedLabelColor = MaterialTheme.colorScheme.primary,
+        focusedLabelColor = MaterialTheme.colorScheme.primaryText,
         unfocusedLabelColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
-        focusedBorderColor = MaterialTheme.colorScheme.primary,
+        focusedBorderColor = MaterialTheme.colorScheme.primaryText,
         unfocusedBorderColor = MaterialTheme.colorScheme.outline,
         unfocusedTrailingIconColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
     )
@@ -291,7 +293,7 @@ fun Filtros(
             DatePickerDialog(
                 onDismissRequest = { showDatePickerInicio.value = false },
                 confirmButton = {
-                    TextButton(
+                    TextButton(colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.primaryText), 
                         onClick = {
                             datePickerState.selectedDateMillis?.let { millis ->
                                 val selectedDate = Instant.ofEpochMilli(millis).atZone(ZoneId.of("UTC")).toLocalDate()
@@ -302,7 +304,7 @@ fun Filtros(
                     ) { Text("OK") }
                 },
                 dismissButton = {
-                    TextButton(onClick = { showDatePickerInicio.value = false }) { Text("Cancelar") }
+                    TextButton(colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.primaryText), onClick = { showDatePickerInicio.value = false }) { Text("Cancelar") }
                 }
             ) {
                 DatePicker(state = datePickerState)
@@ -316,7 +318,7 @@ fun Filtros(
             DatePickerDialog(
                 onDismissRequest = { showDatePickerFim.value = false },
                 confirmButton = {
-                    TextButton(
+                    TextButton(colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.primaryText), 
                         onClick = {
                             datePickerState.selectedDateMillis?.let { millis ->
                                 val selectedDate = Instant.ofEpochMilli(millis).atZone(ZoneId.of("UTC")).toLocalDate()
@@ -327,7 +329,7 @@ fun Filtros(
                     ) { Text("OK") }
                 },
                 dismissButton = {
-                    TextButton(onClick = { showDatePickerFim.value = false }) { Text("Cancelar") }
+                    TextButton(colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.primaryText), onClick = { showDatePickerFim.value = false }) { Text("Cancelar") }
                 }
             ) {
                 DatePicker(state = datePickerState)

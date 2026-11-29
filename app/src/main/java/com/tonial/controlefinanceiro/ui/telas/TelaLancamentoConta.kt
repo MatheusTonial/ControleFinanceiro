@@ -60,6 +60,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import com.tonial.controlefinanceiro.ui.theme.primaryText
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -153,14 +154,14 @@ fun TelaLancamentoContaContent(
             focusedTextColor = darkText,
             unfocusedTextColor = darkText,
             disabledTextColor = darkText,
-            focusedLabelColor = MaterialTheme.colorScheme.primary,
+            focusedLabelColor = MaterialTheme.colorScheme.primaryText,
             unfocusedLabelColor = darkLabel,
             disabledLabelColor = darkLabel,
-            focusedBorderColor = MaterialTheme.colorScheme.primary,
+            focusedBorderColor = MaterialTheme.colorScheme.primaryText,
             unfocusedBorderColor = MaterialTheme.colorScheme.outline,
             disabledBorderColor = MaterialTheme.colorScheme.outline,
             unfocusedTrailingIconColor = darkLabel,
-            focusedTrailingIconColor = MaterialTheme.colorScheme.primary,
+            focusedTrailingIconColor = MaterialTheme.colorScheme.primaryText,
             disabledTrailingIconColor = darkLabel,
             unfocusedPlaceholderColor = darkText.copy(alpha = 0.5f)
         )

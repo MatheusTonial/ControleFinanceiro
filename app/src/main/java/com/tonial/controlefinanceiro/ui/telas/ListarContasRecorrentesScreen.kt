@@ -37,9 +37,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import com.tonial.controlefinanceiro.ui.theme.TerraformStatusAtual
-import com.tonial.controlefinanceiro.ui.theme.TerraformStatusFuturo
-import com.tonial.controlefinanceiro.ui.theme.TerraformStatusVencido
+import com.tonial.controlefinanceiro.ui.theme.GrafiteStatusAtual
+import com.tonial.controlefinanceiro.ui.theme.GrafiteStatusFuturo
+import com.tonial.controlefinanceiro.ui.theme.GrafiteStatusVencido
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -115,12 +115,12 @@ fun ListarContasRecorrentesScreen(
                 val borderColor = when {
                     // Meses futuros: borda verde.
                     dataConta.year > hoje.year || (dataConta.year == hoje.year && dataConta.monthValue > hoje.monthValue) ->
-                        TerraformStatusFuturo
+                        GrafiteStatusFuturo
                     // Mês atual: borda amarela.
                     dataConta.year == hoje.year && dataConta.monthValue == hoje.monthValue ->
-                        TerraformStatusAtual
+                        GrafiteStatusAtual
                     // Meses passados: borda vermelha.
-                    else -> TerraformStatusVencido
+                    else -> GrafiteStatusVencido
                 }
 
                 Card(

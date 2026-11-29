@@ -14,8 +14,8 @@ android {
         applicationId = "com.tonial.controlefinanceiro"
         minSdk = 26
         targetSdk = 36
-        versionCode = 13
-        versionName = "9.3"
+        versionCode = 14
+        versionName = "9.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

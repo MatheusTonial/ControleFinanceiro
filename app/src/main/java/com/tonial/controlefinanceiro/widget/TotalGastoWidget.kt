@@ -82,7 +82,7 @@ fun WidgetContent(total: BigDecimal, count: Int, isAumento: Boolean) {
     // Cor do valor: vermelho para aumento, verde para economia
     val valorColor = if (isAumento) ColorProvider(R.color.red_gasto) else ColorProvider(R.color.green_gasto)
     
-    // Cor Laranja (TerraformPrimary) para os títulos do widget, combinando com o destaque do app.
+    // Cor Laranja (GrafitePrimary) para os títulos do widget, combinando com o destaque do app.
     val labelColor = ColorProvider(R.color.widget_label)
 
     GlanceBox(

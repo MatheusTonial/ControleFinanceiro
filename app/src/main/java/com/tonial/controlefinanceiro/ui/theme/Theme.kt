@@ -15,83 +15,83 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 
-private val TerraformLightColorScheme = lightColorScheme(
-    primary = TerraformPrimary,      // #BD4B00 (Laranja Ativo)
-    onPrimary = TerraformOnPrimary,
-    primaryContainer = TerraformPrimaryContainer,
-    onPrimaryContainer = TerraformPrimary,
+private val GrafiteLightColorScheme = lightColorScheme(
+    primary = GrafitePrimary,        // #FF8A3D (laranja de ação)
+    onPrimary = GrafiteOnPrimary,    // texto escuro sobre o laranja
+    primaryContainer = GrafitePrimarySoft,
+    onPrimaryContainer = GrafiteInk,
 
-    secondary = TerraformSecondary,  // #3E2723 (Marrom Escuro - Base Sólida)
-    onSecondary = Color.White,
-    secondaryContainer = TerraformSecondaryContainer,
-    onSecondaryContainer = TerraformSecondary,
+    secondary = GrafiteSecondary,
+    onSecondary = GrafiteSurface,
+    secondaryContainer = GrafiteSurface200,
+    onSecondaryContainer = GrafiteInk,
 
-    tertiary = TerraformTertiary,    // #8D6E63 (Marrom Terroso - Cards)
-    onTertiary = TerraformOnTertiary,
-    tertiaryContainer = TerraformTertiaryContainer,
-    onTertiaryContainer = TerraformTertiary,
+    tertiary = GrafiteTertiary,
+    onTertiary = Color.White,
+    tertiaryContainer = GrafiteSurface200,
+    onTertiaryContainer = GrafiteInk,
 
-    background = TerraformSurface,   // #FBFBE2 (Creme Orgânico - Fundo Principal)
-    onBackground = TerraformOnSurface,
+    background = GrafiteSurface,     // #F3F3F1 (fundo grafite claro)
+    onBackground = GrafiteInk,
 
-    surface = TerraformSurface,
-    onSurface = TerraformOnSurface,
+    surface = GrafiteSurface,
+    onSurface = GrafiteInk,
 
-    surfaceVariant = TerraformTertiary,
-    onSurfaceVariant = Color.White,
+    surfaceVariant = GrafiteSurface200,
+    onSurfaceVariant = GrafiteInkMuted,
 
-    surfaceContainer = TerraformSurface,
-    surfaceContainerLow = TerraformSurface,
-    surfaceContainerLowest = TerraformSurface,
-    surfaceContainerHigh = Color(0xFFF2F2D7),
-    surfaceContainerHighest = Color(0xFFE7E7D0),
+    surfaceContainer = GrafiteSurface,
+    surfaceContainerLow = GrafiteSurface,
+    surfaceContainerLowest = GrafiteSurface,
+    surfaceContainerHigh = GrafiteSurface200,
+    surfaceContainerHighest = GrafiteSurface300,
 
     surfaceTint = Color.Transparent,
 
-    outline = TerraformTertiary,
-    outlineVariant = TerraformMusgo
+    outline = GrafiteTertiary,
+    outlineVariant = GrafiteBorder
 )
 
-private val TerraformDarkColorScheme = darkColorScheme(
-    primary = TerraformPrimaryDark,
-    onPrimary = TerraformOnPrimaryDark,
-    primaryContainer = TerraformPrimaryContainerDark,
-    onPrimaryContainer = TerraformOnPrimaryContainerDark,
+private val GrafiteDarkColorScheme = darkColorScheme(
+    primary = GrafitePrimary,        // mesmo laranja de ação do claro
+    onPrimary = GrafiteOnPrimary,
+    primaryContainer = GrafitePrimarySoftDark,
+    onPrimaryContainer = GrafiteInkDark,
 
-    secondary = TerraformSecondaryDark,
-    onSecondary = TerraformOnSecondaryDark,
-    secondaryContainer = TerraformSecondaryContainerDark,
-    onSecondaryContainer = TerraformOnSecondaryContainerDark,
+    secondary = GrafiteSecondaryDark,
+    onSecondary = GrafiteSurfaceDark,
+    secondaryContainer = GrafiteBorderDark,
+    onSecondaryContainer = GrafiteInkDark,
 
-    tertiary = TerraformTertiaryDark,
-    onTertiary = TerraformOnTertiaryDark,
-    tertiaryContainer = TerraformTertiaryContainerDark,
-    onTertiaryContainer = TerraformOnTertiaryContainerDark,
+    tertiary = GrafiteInkMutedDark,
+    onTertiary = GrafiteSurfaceDark,
+    tertiaryContainer = GrafiteSurface200Dark,
+    onTertiaryContainer = GrafiteInkDark,
 
-    background = TerraformSurfaceDark,
-    onBackground = TerraformOnSurfaceDark,
+    background = GrafiteSurfaceDark, // #232528 (grafite)
+    onBackground = GrafiteInkDark,
 
-    surface = TerraformSurfaceDark,
-    onSurface = TerraformOnSurfaceDark,
+    surface = GrafiteSurfaceDark,
+    onSurface = GrafiteInkDark,
 
-    surfaceVariant = TerraformSurfaceVariantDark,
-    onSurfaceVariant = TerraformOnSurfaceVariantDark,
+    surfaceVariant = GrafiteSurface200Dark,
+    onSurfaceVariant = GrafiteInkMutedDark,
 
-    surfaceContainer = TerraformSurfaceContainerDark,
-    surfaceContainerLow = TerraformSurfaceContainerLowDark,
-    surfaceContainerLowest = TerraformSurfaceContainerLowestDark,
-    surfaceContainerHigh = TerraformSurfaceContainerHighDark,
-    surfaceContainerHighest = TerraformSurfaceContainerHighestDark,
+    surfaceContainer = GrafiteSurface200Dark,
+    surfaceContainerLow = GrafiteSurfaceContainerLowDark,
+    surfaceContainerLowest = GrafiteSurfaceContainerLowestDark,
+    surfaceContainerHigh = GrafiteSurfaceContainerHighDark,
+    surfaceContainerHighest = GrafiteSurfaceContainerHighestDark,
 
     surfaceTint = Color.Transparent,
 
-    outline = TerraformOutlineDark,
-    outlineVariant = TerraformOutlineVariantDark
+    outline = GrafiteTertiary,
+    outlineVariant = GrafiteBorderDark
 )
 
 // "Rounded Eight": 8dp em todos os níveis, inclusive extraSmall/extraLarge
 // (FloatingActionButton usa o token extraLarge — sem isso ele cairia no círculo padrão do M3).
-val TerraformShapes = Shapes(
+val GrafiteShapes = Shapes(
     extraSmall = RoundedCornerShape(8.dp),
     small = RoundedCornerShape(8.dp),
     medium = RoundedCornerShape(8.dp),
@@ -105,7 +105,7 @@ fun ControleFinanceiroTheme(
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = if (darkTheme) TerraformDarkColorScheme else TerraformLightColorScheme
+    val colorScheme = if (darkTheme) GrafiteDarkColorScheme else GrafiteLightColorScheme
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
@@ -114,16 +114,15 @@ fun ControleFinanceiroTheme(
             // Barra de status segue o esquema ativo em vez de ficar hardcoded em laranja.
             window.statusBarColor = colorScheme.primary.toArgb()
 
-            // Ícones claros sobre a cor primary, tanto no claro quanto no escuro
-            // (o laranja TerraformPrimary é escuro o suficiente nos dois casos).
-            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = false
+            // Ícones escuros sobre o laranja claro, nos dois modos.
+            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = true
         }
     }
 
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
-        shapes = TerraformShapes,
+        shapes = GrafiteShapes,
         content = content
     )
 }

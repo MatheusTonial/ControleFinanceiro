@@ -55,6 +55,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import com.tonial.controlefinanceiro.ui.theme.primaryText
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -138,14 +139,14 @@ fun TelaContaRecorrenteContent(
         val textFieldColors = OutlinedTextFieldDefaults.colors(
             focusedTextColor = darkTextColor,
             unfocusedTextColor = darkTextColor,
-            focusedLabelColor = MaterialTheme.colorScheme.primary,
+            focusedLabelColor = MaterialTheme.colorScheme.primaryText,
             unfocusedLabelColor = darkLabelColor,
-            focusedBorderColor = MaterialTheme.colorScheme.primary,
+            focusedBorderColor = MaterialTheme.colorScheme.primaryText,
             unfocusedBorderColor = MaterialTheme.colorScheme.outline,
             unfocusedTrailingIconColor = darkLabelColor,
-            focusedTrailingIconColor = MaterialTheme.colorScheme.primary,
+            focusedTrailingIconColor = MaterialTheme.colorScheme.primaryText,
             unfocusedLeadingIconColor = darkLabelColor,
-            focusedLeadingIconColor = MaterialTheme.colorScheme.primary,
+            focusedLeadingIconColor = MaterialTheme.colorScheme.primaryText,
             unfocusedPrefixColor = darkLabelColor,
             unfocusedSuffixColor = darkLabelColor,
             unfocusedPlaceholderColor = darkTextColor.copy(alpha = 0.5f),

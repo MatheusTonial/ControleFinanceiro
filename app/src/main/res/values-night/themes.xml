@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Theme.ControleFinanceiro" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/terraform_surface</item>
+        <item name="android:windowBackground">@color/grafite_surface</item>
 
-        <item name="android:statusBarColor">@color/terraform_surface</item>
-        <item name="android:navigationBarColor">@color/terraform_surface</item>
+        <item name="android:statusBarColor">@color/grafite_surface</item>
+        <item name="android:navigationBarColor">@color/grafite_surface</item>
 
         <item name="android:windowLightStatusBar" tools:targetApi="23">false</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>

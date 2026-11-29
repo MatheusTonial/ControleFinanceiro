@@ -40,6 +40,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.tonial.controlefinanceiro.entity.Categorias
+import androidx.compose.material3.ButtonDefaults
+import com.tonial.controlefinanceiro.ui.theme.primaryText
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -65,7 +67,7 @@ fun ListarCategoriasScreen(
             title = { Text("Excluir Categoria") },
             text = { Text("Tem certeza que deseja excluir esta categoria?") },
             confirmButton = {
-                TextButton(
+                TextButton(colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.primaryText), 
                     onClick = {
                         categoriaToDelete?.let { viewModel.deleteCategoria(it) }
                         showDeleteDialog = false
@@ -75,7 +77,7 @@ fun ListarCategoriasScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showDeleteDialog = false }) { Text("Cancelar") }
+                TextButton(colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.primaryText), onClick = { showDeleteDialog = false }) { Text("Cancelar") }
             }
         )
     }
@@ -89,7 +91,7 @@ fun ListarCategoriasScreen(
                         Icon(Icons.Default.ArrowBack, contentDescription = "Voltar")
                     }
                 },
-                // Define a cor TerraformPrimary para o TopAppBar
+                // Define a cor GrafitePrimary para o TopAppBar
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primary,
                     titleContentColor = MaterialTheme.colorScheme.onPrimary,

@@ -1,65 +1,57 @@
 package com.tonial.controlefinanceiro.ui.theme
 
+import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 
 /**
- * Terraform Theme - Paleta de Cores Oficial
- * Inspirada em tons terrosos e na estética de "terraformação".
+ * Grafite Theme — paleta do app (ver ~/.claude/skills/grafite-theme).
+ * Fundo cinza grafite; o laranja claro #FF8A3D é a ação nos dois modos, com conteúdo escuro por cima.
+ * Para laranja em texto, bordas de foco e seleção use [primaryText], que tem contraste no claro.
  */
 
+// ---------- Compartilhado ----------
+val GrafitePrimary = Color(0xFFFF8A3D)     // Laranja de ação (botões, barras, FAB)
+val GrafiteOnPrimary = Color(0xFF232528)   // Texto/ícone sobre o laranja
+val GrafiteTertiary = Color(0xFF7D828A)    // Cinza de apoio (ícones e bordas de controle)
+val GrafiteMusgo = Color(0xFF4F7A3A)       // Verde musgo (sucesso)
+
+private val GrafitePrimaryTextLight = Color(0xFFBD4B00)
+private val GrafitePrimaryTextDark = Color(0xFFFF8A3D)
+
+/** Laranja para texto, bordas de foco e seleção: escuro no modo claro, claro no escuro. */
+val ColorScheme.primaryText: Color
+    get() = if (background.luminance() > 0.5f) GrafitePrimaryTextLight else GrafitePrimaryTextDark
+
 // ---------- Claro ----------
-val TerraformPrimary = Color(0xFFBD4B00)    // Laranja Vibrante (Ativo)
-val TerraformSurface = Color(0xFFFBFBE2)    // Creme suave (Fundo Principal)
-val TerraformSecondary = Color(0xFF3E2723)  // Marrom Escuro (Base Sólida)
-val TerraformTertiary = Color(0xFF8D6E63)   // Marrom Terroso (Cards e Detalhes)
-val TerraformMusgo = Color(0xFF4E6B3F)      // Verde Musgo (Acentos e Sucesso)
-
-val TerraformOnPrimary = Color.White
-val TerraformOnSurface = Color(0xFF1C1B1F)
-val TerraformOnTertiary = Color.White
-
-val TerraformPrimaryContainer = Color(0xFFFFDBCF)   // Laranja pálido
-val TerraformSecondaryContainer = Color(0xFFD7CCC8) // Marrom pálido para seleções
-val TerraformTertiaryContainer = Color(0xFFF5EBE8)
-val TerraformSurfaceVariant = Color(0xFFE7E7D0)     // Creme escurecido (usado em labels de input)
-val TerraformOnSurfaceVariant = Color(0xFF49454F)   // Texto escuro sobre creme escurecido
+val GrafiteSurface = Color(0xFFF3F3F1)
+val GrafiteSurface200 = Color(0xFFE7E7E4)
+val GrafiteSurface300 = Color(0xFFDCDCD8)
+val GrafiteBorder = Color(0xFFD2D2CE)
+val GrafiteSecondary = Color(0xFF2F3236)
+val GrafiteInk = Color(0xFF232528)
+val GrafiteInkMuted = Color(0xFF5C6067)
+val GrafitePrimarySoft = Color(0xFFF6D9C2)
 
 // ---------- Escuro ----------
-// Base vira marrom quase-preto; o laranja de TerraformPrimary se mantém (já tem contraste
-// suficiente sobre fundo escuro, então não criamos um segundo "laranja escuro").
-val TerraformPrimaryDark = TerraformPrimary
-val TerraformOnPrimaryDark = Color.White
-val TerraformPrimaryContainerDark = Color(0xFF5C2600)
-val TerraformOnPrimaryContainerDark = Color(0xFFFFDBCF)
+val GrafiteSurfaceDark = Color(0xFF232528)
+val GrafiteSurface200Dark = Color(0xFF2E3135)
+val GrafiteBorderDark = Color(0xFF44484D)
+val GrafiteSecondaryDark = Color(0xFFA9ADB3)
+val GrafiteInkDark = Color(0xFFECEBE7)
+val GrafiteInkMutedDark = Color(0xFFA9ADB3)
+val GrafitePrimarySoftDark = Color(0xFF4A2E1D)
+val GrafiteMusgoDark = Color(0xFF9CC28A)
 
-val TerraformSurfaceDark = Color(0xFF1E1512)        // marrom quase-preto (fundo principal)
-val TerraformOnSurfaceDark = Color(0xFFF2EDE4)       // creme/off-white (texto principal)
-val TerraformSurfaceVariantDark = Color(0xFF3E2723)  // TerraformSecondary reaproveitado como superfície elevada
-val TerraformOnSurfaceVariantDark = Color(0xFFD7CCC6)
-
-val TerraformSecondaryDark = Color(0xFFD7CCC8)       // marrom-acinzentado claro (texto/componentes secundários)
-val TerraformOnSecondaryDark = Color(0xFF3E2723)
-val TerraformSecondaryContainerDark = Color(0xFF53433F)
-val TerraformOnSecondaryContainerDark = Color(0xFFEFE0DC)
-
-val TerraformTertiaryDark = Color(0xFFBCAAA4)        // marrom/musgo clareado para contraste no escuro
-val TerraformOnTertiaryDark = Color(0xFF2B211E)
-val TerraformTertiaryContainerDark = Color(0xFF5D4037)
-val TerraformOnTertiaryContainerDark = Color(0xFFF5EBE8)
-
-val TerraformSurfaceContainerDark = Color(0xFF2A1F1B)
-val TerraformSurfaceContainerLowDark = Color(0xFF241A16)
-val TerraformSurfaceContainerLowestDark = Color(0xFF19120F)
-val TerraformSurfaceContainerHighDark = Color(0xFF342722)
-val TerraformSurfaceContainerHighestDark = Color(0xFF3F302A)
-
-val TerraformOutlineDark = Color(0xFF9B8A83)
-val TerraformOutlineVariantDark = Color(0xFF6B8C5A) // verde musgo clareado
+val GrafiteSurfaceContainerLowestDark = Color(0xFF1D1F22)
+val GrafiteSurfaceContainerLowDark = Color(0xFF26282B)
+val GrafiteSurfaceContainerHighDark = Color(0xFF35383C)
+val GrafiteSurfaceContainerHighestDark = Color(0xFF3D4045)
 
 // ---------- Indicadores de status (compartilhados entre claro/escuro) ----------
-val TerraformGreenGasto = Color(0xFF3CCE43) // economia / aumento positivo (espelha res/values/colors.xml)
-val TerraformRedGasto = Color(0xFFE23124)   // gasto maior que o mês anterior
+val GrafiteGreenGasto = Color(0xFF3CCE43) // economia / aumento positivo (espelha res/values/colors.xml)
+val GrafiteRedGasto = Color(0xFFE23124)   // gasto maior que o mês anterior
 
-val TerraformStatusFuturo = Color(0xFF7AB77E)  // conta recorrente futura
-val TerraformStatusAtual = Color(0xFFD9A419)   // conta recorrente do mês atual (escurecido p/ legibilidade no modo escuro)
-val TerraformStatusVencido = Color(0xFFC03A2E) // conta recorrente vencida
+val GrafiteStatusFuturo = Color(0xFF7AB77E)  // conta recorrente futura
+val GrafiteStatusAtual = Color(0xFFD9A419)   // conta recorrente do mês atual
+val GrafiteStatusVencido = Color(0xFFC03A2E) // conta recorrente vencida

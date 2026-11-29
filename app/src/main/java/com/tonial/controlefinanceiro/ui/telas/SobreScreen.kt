@@ -59,7 +59,7 @@ fun SobreScreen(drawerState: DrawerState) {
                         )
                     }
                 },
-                // Define a cor TerraformPrimary para o TopAppBar
+                // Define a cor GrafitePrimary para o TopAppBar
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primary,
                     titleContentColor = MaterialTheme.colorScheme.onPrimary,
@@ -98,6 +98,9 @@ fun SobreScreen(drawerState: DrawerState) {
             ) {
                 item {
                     Text("Notas de Versão:", style = MaterialTheme.typography.titleMedium)
+                }
+                item {
+                    Text("v9.4 - Tema Grafite: fundo cinza grafite no claro e no escuro, com o laranja como ação.", modifier = Modifier.padding(vertical = 4.dp))
                 }
                 item {
                     Text("v9.0 - Nova tela de Análise com gráficos: gasto por categoria, evolução mensal e gasto acumulado no mês com projeção. Filtro por categoria e valores ao tocar no gráfico.", modifier = Modifier.padding(vertical = 4.dp))

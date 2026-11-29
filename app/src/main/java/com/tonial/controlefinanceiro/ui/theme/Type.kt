@@ -6,7 +6,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-// Typography following the Terraform Theme
+// Typography following the Grafite Theme
 // Note: To use the 'Inter' font, you should add it to your res/font folder 
 // and reference it here. Using SansSerif as a high-quality fallback.
 val Typography = Typography(

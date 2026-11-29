@@ -99,12 +99,12 @@ import com.tonial.controlefinanceiro.entity.Categorias
 import com.tonial.controlefinanceiro.entity.GastoMensal
 import com.tonial.controlefinanceiro.entity.TipoCategoria
 import com.tonial.controlefinanceiro.ui.theme.ControleFinanceiroTheme
-import com.tonial.controlefinanceiro.ui.theme.TerraformMusgo
-import com.tonial.controlefinanceiro.ui.theme.TerraformPrimary
-import com.tonial.controlefinanceiro.ui.theme.TerraformStatusAtual
-import com.tonial.controlefinanceiro.ui.theme.TerraformStatusFuturo
-import com.tonial.controlefinanceiro.ui.theme.TerraformStatusVencido
-import com.tonial.controlefinanceiro.ui.theme.TerraformTertiary
+import com.tonial.controlefinanceiro.ui.theme.GrafiteMusgo
+import com.tonial.controlefinanceiro.ui.theme.GrafitePrimary
+import com.tonial.controlefinanceiro.ui.theme.GrafiteStatusAtual
+import com.tonial.controlefinanceiro.ui.theme.GrafiteStatusFuturo
+import com.tonial.controlefinanceiro.ui.theme.GrafiteStatusVencido
+import com.tonial.controlefinanceiro.ui.theme.GrafiteTertiary
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
 import java.math.RoundingMode
@@ -113,18 +113,19 @@ import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.TextStyle
 import java.util.Locale
+import com.tonial.controlefinanceiro.ui.theme.primaryText
 
 private val localeBR: Locale = Locale.forLanguageTag("pt-BR")
 
-// Paleta da rosca de categorias, em tons terrosos do tema Terraform.
+// Paleta da rosca de categorias, em tons do tema Grafite.
 private val coresCategorias = listOf(
-    TerraformPrimary,
-    TerraformMusgo,
-    TerraformStatusAtual,
-    TerraformTertiary,
+    GrafitePrimary,
+    GrafiteMusgo,
+    GrafiteStatusAtual,
+    GrafiteTertiary,
     Color(0xFF5D7B8C), // azul ardósia, para separar das tonalidades de marrom
-    TerraformStatusFuturo,
-    TerraformStatusVencido
+    GrafiteStatusFuturo,
+    GrafiteStatusVencido
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -233,7 +234,7 @@ private fun FiltroCategoria(
         Text(
             text = "Filtrar gráficos abaixo por categoria",
             style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.primary
+            color = MaterialTheme.colorScheme.primaryText
         )
         LazyRow(
             contentPadding = PaddingValues(vertical = 4.dp),
@@ -266,7 +267,7 @@ private fun GraficoCard(titulo: String, subtitulo: String, content: @Composable 
             Text(
                 text = titulo,
                 style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary,
+                color = MaterialTheme.colorScheme.primaryText,
                 fontWeight = FontWeight.Bold
             )
             Text(

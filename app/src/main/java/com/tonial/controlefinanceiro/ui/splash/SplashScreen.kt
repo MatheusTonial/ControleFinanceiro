@@ -27,16 +27,15 @@ fun SplashScreen(onTimeout: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            // Alterado para TerraformPrimary para combinar com a barra de status e garantir contraste com ícones brancos
-            .background(MaterialTheme.colorScheme.primary),
+            // Fundo do tema (grafite claro/escuro) com o ícone em laranja, igual ao splash nativo.
+            .background(MaterialTheme.colorScheme.background),
         contentAlignment = Alignment.Center
     ) {
         Icon(
             painter = painterResource(id = R.drawable.money),
             contentDescription = "Ícone do App",
             modifier = Modifier.size(128.dp),
-            // Cor do ícone alterada para onPrimary (branco) para contraste sobre o fundo laranja
-            tint = MaterialTheme.colorScheme.onPrimary
+            tint = MaterialTheme.colorScheme.primary
         )
     }
 }

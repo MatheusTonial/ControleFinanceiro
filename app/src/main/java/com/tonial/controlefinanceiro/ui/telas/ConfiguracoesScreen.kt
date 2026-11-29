@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.tonial.controlefinanceiro.ui.theme.ThemeMode
 import kotlinx.coroutines.launch
+import com.tonial.controlefinanceiro.ui.theme.primaryText
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -83,7 +84,7 @@ fun ConfiguracoesScreen(
                         selected = themeMode == mode,
                         onClick = { onThemeModeChange(mode) },
                         colors = RadioButtonDefaults.colors(
-                            selectedColor = MaterialTheme.colorScheme.primary
+                            selectedColor = MaterialTheme.colorScheme.primaryText
                         )
                     )
                     Text(text = label, modifier = Modifier.padding(start = 8.dp))
